@@ -109,6 +109,24 @@ p. ex1 {
                     }
               });
             if (!response.ok) {
-              throw new Error(' Error fetching data: ${response,stat
+              throw new Error('Error fetching data: ${response.status}');
             
+            }
+            
+            const commits = await response .json();
+            if (commits && commits.length > 0) {
+              const lastCommitDate = new Date(commits[0].commit.committer.date);
+
+              // Displaying the time on load
+              document.getElementById('last updated').innerText = 'Last Modified Time: ${lastCommitDate.toLocaleString()}'
+            } else {
+              document.getElementById('last updated').innerText = 'No commits found in the repository.';
+            }
+          }
+          // Function to verify the last update time by re-fetching it from the API
+          async function verifyLastUpdatedTime() {
+            document.getElementById('last-updated').innerText = 'verifying...';
+          }
+          //Initial load to display the time on page load
+          window.onload = getLastUpdatedTime;
       </script>
