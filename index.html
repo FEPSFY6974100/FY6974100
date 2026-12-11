@@ -120,17 +120,6 @@
       color: #2E0854;
       line-height: 1.4;
     }
-
-    ul.fig-refs {
-      font-size: 16px;
-      line-height: 1.6;
-      max-width: 750px;
-      margin-left: 30px;
-    }
-
-    ul.fig-refs li {
-      margin-bottom: 10px;
-    }
   </style>
 </head>
 
@@ -157,9 +146,6 @@
     </tr>
     <tr>
       <td><a href="#References">References</a></td>
-    </tr>
-    <tr>
-      <td><a href="#FigureReferences">Figure References</a></td>
     </tr>
   </table>
 
@@ -197,7 +183,7 @@ Despite this, modern bionics push physical boundaries transforming prosthesis fr
 
   <figure id="fig1">
     <img src="images (1).jpg" alt="Multi-grip bionic prosthetic hand during testing alongside a laptop">
-    <figcaption><b>Figure 1:</b> Testing and configuration of a multi-grip bionic prosthetic hand. <a href="#fig1-ref">[Figure Reference]</a></figcaption>
+    <figcaption><b>Figure 1:</b> Testing and configuration of a multi-grip bionic prosthetic hand.</figcaption>
   </figure>
 
   <p class="ex1">
@@ -213,7 +199,7 @@ Despite this, modern bionics push physical boundaries transforming prosthesis fr
 
   <figure id="fig2">
     <img src="images (2).jpg" alt="Bionic prosthetic hand and arm holding a takeaway cup in everyday use">
-    <figcaption><b>Figure 2:</b> Everyday functional grip using a bionic prosthetic hand and arm. <a href="#fig2-ref">[Figure Reference]</a></figcaption>
+    <figcaption><b>Figure 2:</b> Everyday functional grip using a bionic prosthetic hand and arm.</figcaption>
   </figure>
 
   <p class="ex1">
@@ -222,7 +208,7 @@ Despite this, modern bionics push physical boundaries transforming prosthesis fr
 
   <figure id="fig3">
     <img src="images (3).jpg" alt="Full-body powered exoskeleton lifting a heavy industrial load">
-    <figcaption><b>Figure 3:</b> Full-body powered exoskeleton assisting with heavy load lifting. <a href="#fig3-ref">[Figure Reference]</a></figcaption>
+    <figcaption><b>Figure 3:</b> Full-body powered exoskeleton assisting with heavy load lifting.</figcaption>
   </figure>
 
   <p class="ex1">
@@ -244,19 +230,6 @@ Green, R.A. (2021). Possibilities in bioelectronics: Super humans or science fic
 
 Hofmann, B. (2017). Limits to human enhancement: Nature, disease, therapy or betterment? BMC Medical Ethics, [online] 18(1). doi:10.1186/s12910-017-0215-8.
   </p>
-
-  <h3 id="FigureReferences">Figure References</h3>
-  <ul class="fig-refs">
-    <li id="fig1-ref">
-      <b>Figure 1 — Multi-grip bionic prosthetic hand testing. Source: Open Bionics / What is a myoelectric hand - Open Bionics
-    </li>
-    <li id="fig2-ref">
-      <b>Figure 2 — Everyday grip with a bionic prosthetic hand and arm. Source: Open Bionics / What is a myoelectric hand - Open Bionics
-    </li>
-    <li id="fig3-ref">
-      <b>Figure 3 — Powered exoskeleton lifting a heavy industrial load. Source: Exoskeleton Report / Guardian XO Alpha: Up Close and Personal with the Sarcos Robotics
-    </li>
-  </ul>
 
   <!-- Last commit time display -->
   <div id="last-updated">Loading last update time...</div>
@@ -306,5 +279,13 @@ Hofmann, B. (2017). Limits to human enhancement: Nature, disease, therapy or bet
       const IntroductionCount = displayWordCount("Introduction_InText");
       const AnalysisCount = displayWordCount("Analysis_InText");
       const totalWordCount = IntroductionCount + AnalysisCount;
-      document.getElementById("totalWordCount
+      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
 
+    window.addEventListener("DOMContentLoaded", function () {
+      getLastUpdatedTime();
+      displayTotalWordCount();
+    });
+  </script>
+</body>
+</html>
